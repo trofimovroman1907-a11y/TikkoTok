@@ -1,0 +1,40 @@
+name: Build TikkoTok APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout TikkoTok
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Download latest HushFeed (.mpp)
+        run: |
+          mkdir -p build
+          curl -s https://api.github.com/repos/SysAdminDoc/HushFeed/releases/latest \
+            | grep "browser_download_url.*\.mpp" \
+            | cut -d : -f 2,3 \
+            | tr -d \" \
+            | wget -qi - -O build/hushfeed.mpp
+
+      - name: Download latest morphe-desktop
+        run: |
+          curl -s https://api.github.com/repos/MorpheApp/morphe-desktop/releases/latest \
+            | grep "browser_download_url.*\.jar" \
+            | cut -d : -f 2,3 \
+            | tr -d \" \
+            | wget -qi - -O build/morphe-desktop.jar
+
+      - name: Upload HushFeed & tool artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-files
+          path: build/*

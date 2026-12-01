@@ -1,0 +1,14 @@
+# Go build output
+backend/bin/
+
+# Local SQLite database (recreated and re-seeded on first run)
+backend/data/app.db
+backend/data/app.db-shm
+backend/data/app.db-wal
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# OS noise
+.DS_Store

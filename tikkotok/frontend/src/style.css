@@ -1,0 +1,389 @@
+/* ============================================================================
+   TikkoTok — design system
+   The fork keeps the upstream feature set but throws out the old flat dark
+   theme: deep ink background, neon cyan/pink accents, glass surfaces and a
+   phone-first shell that sits in the middle of wide screens.
+   ========================================================================== */
+
+:root {
+  --tt-bg: #07070b;
+  --tt-bg-soft: #0d0d14;
+  --tt-surface: rgba(22, 22, 30, 0.72);
+  --tt-surface-strong: #15151d;
+  --tt-line: rgba(255, 255, 255, 0.09);
+  --tt-line-strong: rgba(255, 255, 255, 0.16);
+  --tt-text: #f8f8fc;
+  --tt-muted: rgba(248, 248, 252, 0.58);
+  --tt-faint: rgba(248, 248, 252, 0.34);
+  --tt-cyan: #25f4ee;
+  --tt-pink: #fe2c55;
+  --tt-violet: #7b61ff;
+  --tt-grad: linear-gradient(120deg, #25f4ee 0%, #5b8cff 42%, #fe2c55 100%);
+  --tt-grad-soft: linear-gradient(120deg, rgba(37, 244, 238, 0.16), rgba(254, 44, 85, 0.16));
+  --tt-radius: 24px;
+  --tt-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --tt-font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Vant tokens — every Vant widget inherits the new look. */
+  --van-primary-color: #fe2c55;
+  --van-background: #07070b;
+  --van-background-2: #0d0d14;
+  --van-text-color: #f8f8fc;
+  --van-text-color-2: rgba(248, 248, 252, 0.58);
+  --van-border-color: rgba(255, 255, 255, 0.09);
+  --van-active-color: rgba(255, 255, 255, 0.06);
+  --van-cell-background: transparent;
+  --van-cell-text-color: #f8f8fc;
+  --van-field-input-text-color: #f8f8fc;
+  --van-field-placeholder-text-color: rgba(248, 248, 252, 0.34);
+  --van-toast-background: rgba(18, 18, 26, 0.94);
+  --van-radius-md: 16px;
+  --van-radius-lg: 22px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  font-family: var(--tt-font);
+  color: var(--tt-text);
+  background-color: #050508;
+  background-image:
+    radial-gradient(60% 45% at 18% 8%, rgba(37, 244, 238, 0.16), transparent 70%),
+    radial-gradient(55% 40% at 82% 12%, rgba(254, 44, 85, 0.16), transparent 72%),
+    radial-gradient(70% 60% at 50% 108%, rgba(123, 97, 255, 0.14), transparent 70%);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  letter-spacing: -0.01em;
+}
+
+/* Fine grain over the whole page, keeps flat gradients from banding. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  z-index: 9999;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* ---------------------------------------------------------------- app shell */
+
+#app {
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+
+.app-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: min(932px, calc(100dvh - 44px));
+  background: var(--tt-bg);
+  border-radius: 42px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 0 0 8px rgba(10, 10, 16, 0.72),
+    0 40px 120px rgba(0, 0, 0, 0.72),
+    0 0 90px rgba(37, 244, 238, 0.06),
+    0 0 140px rgba(254, 44, 85, 0.08);
+}
+
+.app-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 60% at 50% -10%, rgba(255, 255, 255, 0.06), transparent 60%);
+  z-index: 60;
+}
+
+@media (max-width: 560px) {
+  #app {
+    padding: 0;
+  }
+  .app-wrap {
+    max-width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  body::after {
+    opacity: 0.1;
+  }
+}
+
+/* --------------------------------------------------------------- tab bar */
+
+.tt-tabbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  height: 68px;
+  padding: 0 10px calc(env(safe-area-inset-bottom, 0px) + 6px);
+  background: linear-gradient(180deg, rgba(7, 7, 11, 0) 0%, rgba(7, 7, 11, 0.78) 38%, rgba(7, 7, 11, 0.97) 100%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.tt-tab {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 0 2px;
+  color: rgba(248, 248, 252, 0.5);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.tt-tab svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.9;
+}
+
+.tt-tab span {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.tt-tab.active {
+  color: #fff;
+}
+
+.tt-tab.active::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  width: 18px;
+  height: 2.5px;
+  border-radius: 3px;
+  background: var(--tt-grad);
+  box-shadow: 0 0 12px rgba(37, 244, 238, 0.7);
+}
+
+.tt-tab:active {
+  transform: scale(0.94);
+}
+
+.tt-tab-badge {
+  position: absolute;
+  top: 2px;
+  right: 50%;
+  margin-right: -20px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--tt-pink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 2px rgba(7, 7, 11, 0.9);
+}
+
+.tt-tab-create .tt-create-btn {
+  width: 46px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--tt-grad);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 20px rgba(254, 44, 85, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+.tt-tab-create .tt-create-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: #fff;
+  stroke-width: 2.4;
+}
+
+.tt-tab-create.active::after {
+  display: none;
+}
+
+/* ------------------------------------------------------------- primitives */
+
+.tt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--tt-muted);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--tt-line);
+  transition: all 0.18s ease;
+}
+
+.tt-chip.active {
+  color: #07070b;
+  background: #fff;
+  border-color: #fff;
+}
+
+.tt-glass {
+  background: var(--tt-surface);
+  border: 1px solid var(--tt-line);
+  backdrop-filter: blur(18px);
+  border-radius: var(--tt-radius);
+}
+
+.tt-gradient-text {
+  background: var(--tt-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Vant polish ------------------------------------------------------------- */
+
+.van-popup {
+  background: linear-gradient(180deg, #16161f 0%, #0b0b11 60%) !important;
+  color: var(--tt-text);
+}
+
+.van-popup--bottom {
+  border-top-left-radius: 26px !important;
+  border-top-right-radius: 26px !important;
+  border-top: 1px solid var(--tt-line);
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.van-overlay {
+  background: rgba(4, 4, 8, 0.66) !important;
+  backdrop-filter: blur(3px);
+}
+
+.van-field,
+.van-cell {
+  background: transparent !important;
+}
+
+.van-field__control {
+  color: var(--tt-text) !important;
+}
+
+.van-field__control::placeholder {
+  color: var(--tt-faint) !important;
+}
+
+.van-button--primary,
+.van-button--danger {
+  background: var(--tt-grad) !important;
+  border: none !important;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.van-button {
+  border-radius: 14px;
+}
+
+.van-tabs__nav {
+  background: transparent !important;
+}
+
+.van-tab {
+  color: var(--tt-muted);
+  font-weight: 600;
+}
+
+.van-tab--active {
+  color: #fff !important;
+}
+
+.van-tabs__line {
+  background: var(--tt-grad) !important;
+  height: 3px;
+  border-radius: 3px;
+  width: 22px;
+}
+
+.van-toast {
+  border-radius: 16px !important;
+  border: 1px solid var(--tt-line);
+  backdrop-filter: blur(12px);
+}
+
+.van-empty__description {
+  color: var(--tt-muted) !important;
+}
+
+.van-search {
+  background: transparent !important;
+  padding: 10px 16px !important;
+}
+
+.van-search__content {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--tt-line) !important;
+  border-radius: 14px !important;
+  padding-left: 12px !important;
+}
+
+.van-search__content .van-field__control {
+  height: 38px;
+}
